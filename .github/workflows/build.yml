@@ -5,7 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o lilith-source.zip
+      - run: |
+          ZIP=$(ls lilith-v*.zip | sort -V | tail -n 1)
+          echo "NAME=${ZIP%.zip}" >> "$GITHUB_ENV"
+          unzip -o "$ZIP"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v3
@@ -14,5 +17,5 @@ jobs:
         working-directory: lilith
       - uses: actions/upload-artifact@v4
         with:
-          name: lilith-mod
+          name: ${{ env.NAME }}
           path: lilith/build/libs/*.jar
