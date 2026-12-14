@@ -12,5 +12,19 @@
  "effect.lilith.dark_thorns": "Шипы тьмы",
  "effect.lilith.lava_step": "Адская поступь",
  "effect.lilith.garden": "Цветение",
- "effect.lilith.night_wings": "Крылья ночи"
+ "effect.lilith.night_wings": "Крылья ночи",
+ "tooltip.lilith.demon_bell": "ПКМ: позвать или отпустить Лилит",
+ "tooltip.lilith.lilith_blade": "Поджигает и лечит за удары",
+ "tooltip.lilith.shadow_pearl": "ПКМ: телепорт до 48 блоков",
+ "tooltip.lilith.demon_heart": "ПКМ: +1 сердце навсегда",
+ "item.lilith.abyss_pickaxe": "Кирка бездны",
+ "tooltip.lilith.abyss_pickaxe": "Копает 3x3, с Shift по одному",
+ "item.lilith.endless_bottle": "Бесконечная бутыль",
+ "tooltip.lilith.endless_bottle": "ПКМ: лечит и кормит, раз в 45 секунд",
+ "item.lilith.abyss_scythe": "Коса бездны",
+ "tooltip.lilith.abyss_scythe": "Задевает всех монстров вокруг цели",
+ "item.lilith.star_staff": "Звёздный посох",
+ "tooltip.lilith.star_staff": "ПКМ: молния по монстрам",
+ "item.lilith.life_amulet": "Амулет второй жизни",
+ "tooltip.lilith.life_amulet": "Спасает от смерти, раз в 5 минут"
 }

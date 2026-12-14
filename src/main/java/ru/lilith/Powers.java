@@ -100,6 +100,39 @@ public final class Powers {
             return true;
         });
 
+        // амулет: вместо смерти возвращает половину здоровья, перезарядка 5 минут
+        ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
+            if (!(entity instanceof ServerPlayerEntity p) || source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
+            if (!p.getInventory().contains(new ItemStack(LilithMod.AMULET))
+                    || p.getItemCooldownManager().isCoolingDown(LilithMod.AMULET)) return true;
+            p.setHealth(10f);
+            p.extinguish();
+            p.getItemCooldownManager().set(LilithMod.AMULET, 6000);
+            p.sendMessage(net.minecraft.text.Text.literal("§dАмулет Лилит спас тебя!"), true);
+            return false;
+        });
+
+        // кирка бездны: 3x3
+        PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
+            if (!(player instanceof ServerPlayerEntity p) || p.isSneaking() || p.isCreative()) return;
+            ItemStack tool = p.getMainHandStack();
+            if (!tool.isOf(LilithMod.PICK) || !tool.isSuitableFor(state)) return;
+            Direction face = Math.abs(p.getPitch()) > 50 ? Direction.UP : p.getHorizontalFacing();
+            for (int a = -1; a <= 1; a++) {
+                for (int b = -1; b <= 1; b++) {
+                    BlockPos next = switch (face.getAxis()) {
+                        case Y -> pos.add(a, 0, b);
+                        case X -> pos.add(0, a, b);
+                        case Z -> pos.add(a, b, 0);
+                    };
+                    BlockState s = world.getBlockState(next);
+                    if (next.equals(pos) || s.hasBlockEntity() || !tool.isSuitableFor(s) || s.getHardness(world, next) < 0) continue;
+                    world.breakBlock(next, false, p);
+                    Block.dropStacks(s, world, next, null, p, tool);
+                }
+            }
+        });
+
         ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((world, killer, killed) -> {
             if (killer instanceof ServerPlayerEntity p && has(p, Gift.VAMPIRE)) p.heal(4f);
         });

@@ -29,6 +29,7 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.Rarity;
 
 public class LilithMod implements ModInitializer {
     public static final String ID = "lilith";
@@ -41,10 +42,22 @@ public class LilithMod implements ModInitializer {
             FabricEntityTypeBuilder.<DemonEntity>create(SpawnGroup.MISC, DemonEntity::new)
                     .dimensions(EntityDimensions.fixed(0.6f, 1.8f)).build());
 
-    public static final Item BELL = item("demon_bell", new Items2.Bell(new Item.Settings().maxCount(1).fireproof()));
-    public static final Item BLADE = item("lilith_blade", new Items2.Blade(new Item.Settings().fireproof()));
-    public static final Item PEARL = item("shadow_pearl", new Items2.Pearl(new Item.Settings().maxCount(1).fireproof()));
-    public static final Item HEART = item("demon_heart", new Items2.Heart(new Item.Settings().maxCount(16).fireproof()));
+    public static final Item BELL = item("demon_bell", new Items2.Bell(rare().maxCount(1)));
+    public static final Item BLADE = item("lilith_blade", new Items2.Blade(rare()));
+    public static final Item PEARL = item("shadow_pearl", new Items2.Pearl(rare().maxCount(1)));
+    public static final Item HEART = item("demon_heart", new Items2.Heart(rare().maxCount(16)));
+    public static final Item PICK = item("abyss_pickaxe", new Items2.Pick(rare()));
+    public static final Item BOTTLE = item("endless_bottle", new Items2.Bottle(rare().maxCount(1)));
+    public static final Item SCYTHE = item("abyss_scythe", new Items2.Scythe(rare()));
+    public static final Item STAFF = item("star_staff", new Items2.Staff(rare().maxCount(1)));
+    public static final Item AMULET = item("life_amulet", new Item(rare().maxCount(1)));
+
+    /** Порядок выдачи предметов за тосты. */
+    private static final Item[] LOOT = {BLADE, PEARL, PICK, BOTTLE, SCYTHE, STAFF, AMULET};
+
+    private static Item.Settings rare() {
+        return new Item.Settings().fireproof().rarity(Rarity.EPIC);
+    }
 
     private static Item item(String name, Item item) {
         return Registry.register(Registries.ITEM, new Identifier(ID, name), item);
@@ -63,6 +76,11 @@ public class LilithMod implements ModInitializer {
             e.add(BLADE);
             e.add(PEARL);
             e.add(HEART);
+            e.add(PICK);
+            e.add(BOTTLE);
+            e.add(SCYTHE);
+            e.add(STAFF);
+            e.add(AMULET);
         });
         Powers.register();
 
@@ -109,6 +127,11 @@ public class LilithMod implements ModInitializer {
                             d.summoned = true;
                             Companions.ensure(p);
                             offer(p, d);
+                            return 1;
+                        }))
+                        .then(CommandManager.literal("items").executes(c -> {
+                            ServerPlayerEntity p = c.getSource().getPlayerOrThrow();
+                            for (Item item : LOOT) p.getInventory().offerOrDrop(new ItemStack(item));
                             return 1;
                         }))
                         .then(CommandManager.literal("bell").executes(c -> {
@@ -161,8 +184,7 @@ public class LilithMod implements ModInitializer {
             }
         }
         ItemStack stack;
-        if (d.toasts == 2) stack = new ItemStack(BLADE);
-        else if (d.toasts == 4) stack = new ItemStack(PEARL);
+        if (d.items < LOOT.length) stack = new ItemStack(LOOT[d.items++]);
         else if (p.getRandom().nextInt(3) == 0) stack = new ItemStack(Items.DIAMOND, 5);
         else stack = new ItemStack(HEART);
         p.sendMessage(Text.literal("§dЛилит: §fТвоя награда: ").append(stack.getName()));

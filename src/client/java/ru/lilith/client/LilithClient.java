@@ -5,7 +5,11 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.registry.Registries;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.client.render.entity.MobEntityRenderer;
 import net.minecraft.client.render.entity.model.EntityModelLayer;
 import net.minecraft.util.Identifier;
@@ -34,6 +38,14 @@ public class LilithClient implements ClientModInitializer {
             client.execute(() -> {
                 if (!(client.currentScreen instanceof ToastScreen)) client.setScreen(new ToastScreen(number));
             });
+        });
+
+        // подсказки у предметов
+        ItemTooltipCallback.EVENT.register((stack, context, lines) -> {
+            Identifier id = Registries.ITEM.getId(stack.getItem());
+            if (id.getNamespace().equals(LilithMod.ID)) {
+                lines.add(Text.translatable("tooltip.lilith." + id.getPath()).formatted(Formatting.GRAY));
+            }
         });
 
         // двойной прыжок

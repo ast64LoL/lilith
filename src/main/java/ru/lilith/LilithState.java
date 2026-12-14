@@ -11,7 +11,7 @@ import java.util.UUID;
 public class LilithState extends PersistentState {
     public static class Data {
         public int ticksLeft = LilithMod.INTERVAL;
-        public int toasts, gifts, hearts;
+        public int toasts, gifts, hearts, items;
         public boolean summoned = true, met, pending;
     }
 
@@ -36,6 +36,8 @@ public class LilithState extends PersistentState {
             d.toasts = n.getInt("toasts");
             d.gifts = n.getInt("gifts");
             d.hearts = n.getInt("hearts");
+            // в старом сохранении клинок и жемчужина выдавались за 2-й и 4-й тосты
+            d.items = n.contains("items") ? n.getInt("items") : Math.min(d.toasts / 2, 2);
             d.summoned = n.getBoolean("summoned");
             d.met = n.getBoolean("met");
             state.players.put(UUID.fromString(key), d);
@@ -51,6 +53,7 @@ public class LilithState extends PersistentState {
             n.putInt("toasts", d.toasts);
             n.putInt("gifts", d.gifts);
             n.putInt("hearts", d.hearts);
+            n.putInt("items", d.items);
             n.putBoolean("summoned", d.summoned);
             n.putBoolean("met", d.met);
             nbt.put(id.toString(), n);

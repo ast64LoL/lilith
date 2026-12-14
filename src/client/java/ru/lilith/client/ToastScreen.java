@@ -31,7 +31,7 @@ public class ToastScreen extends Screen {
         ctx.fill(x - 110, y - 85, x + 110, y + 85, 0xF0140A1E);
         ctx.drawBorder(x - 110, y - 85, 220, 170, 0xFFB060E0);
         ctx.drawCenteredTextWithShadow(textRenderer, "§dЛилит: §fПей со мной! §7Тост №" + number, x, y - 74, 0xFFFFFF);
-        ctx.drawTexture(LilithClient.TEXTURE, x - 24, y - 58, 48, 48, 8f, 8f, 8, 8, 64, 64);
+        ctx.drawTexture(LilithClient.TEXTURE, x - 24, y - 58, 48, 48, 32f, 32f, 32, 32, 512, 256);
         glass(ctx, x - 55, y + 5);
         glass(ctx, x + 31, y + 5);
         super.render(ctx, mouseX, mouseY, delta);
