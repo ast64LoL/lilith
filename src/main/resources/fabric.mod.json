@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "lilith",
+  "version": "1.0.0",
+  "name": "Lilith Companion",
+  "description": "Демоница-компаньон, фиолетовые стопки и вечные дары",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["ru.lilith.LilithMod"],
+    "client": ["ru.lilith.client.LilithClient"]
+  },
+  "depends": { "fabricloader": ">=0.15.0", "minecraft": "1.20.1", "fabric-api": "*", "java": ">=17" }
+}
